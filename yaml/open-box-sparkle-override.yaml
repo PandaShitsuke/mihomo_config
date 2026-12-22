@@ -1,0 +1,493 @@
+# Sparkle / Mihomo YAML override
+# Generated from open-box-backup-20261222-0943.json
+#
+# This file contains routing groups and rules only. Node definitions are
+# supplied by the active Sparkle subscription.
+#
+# 美国-故障转移 prefers the node selected manually in 美国-首选. If that node
+# fails, it uses 美国-自动; after the preferred node recovers, it switches back.
+
+proxy-groups:
+  - name: "直连"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Direct.png"
+    proxies:
+      - DIRECT
+
+  - name: "拒绝"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Reject.png"
+    proxies:
+      - REJECT
+
+  - name: "所有-自动"
+    type: url-test
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Auto.png"
+    include-all-proxies: true
+    empty-fallback: REJECT
+    url: "https://www.gstatic.com/generate_204"
+    interval: 30
+    timeout: 5000
+    tolerance: 100
+    lazy: false
+
+  - name: "所有-手动"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Proxy.png"
+    include-all-proxies: true
+    empty-fallback: REJECT
+
+  - name: "香港-自动"
+    type: url-test
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Hong_Kong.png"
+    include-all-proxies: true
+    filter: '(?i)\bhk\b|hong|香港|深港'
+    empty-fallback: REJECT
+    url: "https://www.gstatic.com/generate_204"
+    interval: 30
+    timeout: 5000
+    tolerance: 100
+    lazy: false
+
+  - name: "台湾-自动"
+    type: url-test
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Taiwan.png"
+    include-all-proxies: true
+    filter: '(?i)\btw\b|taiwan|台湾|台灣|臺灣|台北'
+    empty-fallback: REJECT
+    url: "https://www.gstatic.com/generate_204"
+    interval: 30
+    timeout: 5000
+    tolerance: 100
+    lazy: false
+
+  - name: "新加坡-自动"
+    type: url-test
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Singapore.png"
+    include-all-proxies: true
+    filter: '(?i)\bsg\b|singapore|新加坡|狮城|獅城'
+    empty-fallback: REJECT
+    url: "https://www.gstatic.com/generate_204"
+    interval: 30
+    timeout: 5000
+    tolerance: 100
+    lazy: false
+
+  - name: "日本-自动"
+    type: url-test
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Japan.png"
+    include-all-proxies: true
+    filter: '(?i)\bjp\b|japan|日本|东京|東京|大阪'
+    empty-fallback: REJECT
+    url: "https://www.gstatic.com/generate_204"
+    interval: 30
+    timeout: 5000
+    tolerance: 100
+    lazy: false
+
+  - name: "韩国-自动"
+    type: url-test
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Korea.png"
+    include-all-proxies: true
+    filter: '(?i)\bkr\b|korea|韩国|韓國|首尔|首爾'
+    empty-fallback: REJECT
+    url: "https://www.gstatic.com/generate_204"
+    interval: 30
+    timeout: 5000
+    tolerance: 100
+    lazy: false
+
+  - name: "美国-自动"
+    type: url-test
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/United_States.png"
+    include-all-proxies: true
+    filter: '(?i)\bus\b|\busa\b|\bunited\b|美国|美國|洛杉矶|洛杉磯|硅谷|圣何塞|西雅图|纽约'
+    exclude-filter: '(?i)阿根廷|argentina|\barg\b|south america|latin america|am[eé]rica latina|latinoam[eé]rica|sudam[eé]rica'
+    empty-fallback: REJECT
+    url: "https://www.gstatic.com/generate_204"
+    interval: 30
+    timeout: 5000
+    tolerance: 100
+    lazy: false
+
+  - name: "美国-首选"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/US.png"
+    include-all-proxies: true
+    filter: '(?i)\bus\b|\busa\b|\bunited\b|美国|美國|洛杉矶|洛杉磯|硅谷|圣何塞|西雅图|纽约'
+    exclude-filter: '(?i)阿根廷|argentina|\barg\b|south america|latin america|am[eé]rica latina|latinoam[eé]rica|sudam[eé]rica'
+    empty-fallback: REJECT
+
+  - name: "美国-故障转移"
+    type: fallback
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/United_States_Map.png"
+    proxies:
+      - "美国-首选"
+      - "美国-自动"
+    url: "https://www.gstatic.com/generate_204"
+    interval: 30
+    timeout: 5000
+    max-failed-times: 2
+    lazy: false
+
+  - name: "节点选择"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Global.png"
+    proxies:
+      - "香港-自动"
+      - "直连"
+      - "所有-自动"
+      - "所有-手动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+
+  - name: "Speed"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Speedtest.png"
+    proxies:
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "美国-故障转移"
+      - "直连"
+      - "拒绝"
+
+  - name: "AI"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/AI.png"
+    proxies:
+      - "美国-故障转移"
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "直连"
+      - "拒绝"
+
+  - name: "Youtube"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/YouTube.png"
+    proxies:
+      - "美国-故障转移"
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "直连"
+      - "拒绝"
+
+  - name: "Google"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Google.png"
+    proxies:
+      - "美国-故障转移"
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "直连"
+      - "拒绝"
+
+  - name: "TikTok"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/TikTok.png"
+    proxies:
+      - "美国-自动"
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-首选"
+      - "美国-故障转移"
+      - "直连"
+      - "拒绝"
+
+  - name: "Netflix"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Netflix.png"
+    proxies:
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "美国-故障转移"
+      - "直连"
+      - "拒绝"
+
+  - name: "Github"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/GitHub.png"
+    proxies:
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "美国-故障转移"
+      - "直连"
+      - "拒绝"
+
+  - name: "Microsoft"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Microsoft.png"
+    proxies:
+      - "直连"
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "美国-故障转移"
+      - "拒绝"
+
+  - name: "Apple"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Apple.png"
+    proxies:
+      - "直连"
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "美国-故障转移"
+      - "拒绝"
+
+  - name: "Games"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Game.png"
+    proxies:
+      - "直连"
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "美国-故障转移"
+      - "拒绝"
+
+  - name: "国外"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/World_Map.png"
+    proxies:
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "美国-故障转移"
+      - "直连"
+      - "拒绝"
+
+  - name: "国内"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/China.png"
+    proxies:
+      - "直连"
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "美国-故障转移"
+      - "拒绝"
+
+  - name: "其他"
+    type: select
+    icon: "https://testingcf.jsdelivr.net/gh/Koolson/Qure@b16b260625f873266f6a6a9b88710132774997b8/IconSet/Color/Final.png"
+    proxies:
+      - "节点选择"
+      - "所有-自动"
+      - "所有-手动"
+      - "香港-自动"
+      - "台湾-自动"
+      - "新加坡-自动"
+      - "日本-自动"
+      - "韩国-自动"
+      - "美国-自动"
+      - "美国-首选"
+      - "美国-故障转移"
+      - "直连"
+      - "拒绝"
+
+rules:
+  # Speed
+  - "DOMAIN,speed.cloudflare.com,Speed"
+  - "DOMAIN,challenges.cloudflare.com,Speed"
+  - "DOMAIN-SUFFIX,yalala.com,Speed"
+  - "DOMAIN-SUFFIX,whois.pconline.com.cn,Speed"
+  - "DOMAIN-SUFFIX,ipip.net,Speed"
+  - "DOMAIN-SUFFIX,b0.upaiyun.com,Speed"
+  - "DOMAIN-SUFFIX,asn247.net,Speed"
+  - "DOMAIN-SUFFIX,astrill.org,Speed"
+  - "DOMAIN-SUFFIX,ipinfo.io,Speed"
+  - "DOMAIN-SUFFIX,vultr.com,Speed"
+  - "DOMAIN-SUFFIX,test-ipv6.com,Speed"
+  - "DOMAIN-SUFFIX,ipw.cn,Speed"
+  - "DOMAIN-SUFFIX,ipcheck.im,Speed"
+  - "DOMAIN-SUFFIX,fast.com,Speed"
+  - "DOMAIN-SUFFIX,speedcheck.org,Speed"
+  - "DOMAIN-SUFFIX,speedtest.net,Speed"
+  - "DOMAIN-SUFFIX,speedtest.cn,Speed"
+  - "DOMAIN-SUFFIX,ustc.edu.cn,Speed"
+  - "DOMAIN-SUFFIX,dnscheck.tools,Speed"
+  - "DOMAIN-SUFFIX,whoer.net,Speed"
+  - "DOMAIN-SUFFIX,browserleaks.com,Speed"
+  - "DOMAIN-SUFFIX,browserleaks.org,Speed"
+  - "DOMAIN-SUFFIX,browserleaks.net,Speed"
+  - "DOMAIN-SUFFIX,dnsleaktest.org,Speed"
+  - "DOMAIN-SUFFIX,1-b.net,Speed"
+  - "DOMAIN-SUFFIX,workers.dev,Speed"
+  - "DOMAIN-SUFFIX,jsonp-ip.com,Speed"
+  - "DOMAIN-SUFFIX,sspanel.net,Speed"
+  - "DOMAIN-SUFFIX,dnsleaktest.com,Speed"
+  - "DOMAIN-SUFFIX,browserscan.net,Speed"
+  - "DOMAIN-SUFFIX,surfshark.com,Speed"
+  - "DOMAIN-SUFFIX,surfsharkdns.com,Speed"
+  - "DOMAIN-SUFFIX,ip-api.com,Speed"
+  - "DOMAIN-SUFFIX,ipleak.net,Speed"
+  - "DOMAIN-SUFFIX,ip-score.com,Speed"
+  - "DOMAIN-SUFFIX,888005.xyz,Speed"
+  - "DOMAIN-SUFFIX,incolumitas.com,Speed"
+  - "DOMAIN-SUFFIX,null-addr.com,Speed"
+  - "DOMAIN-SUFFIX,null-addr.net,Speed"
+  - "DOMAIN-SUFFIX,null-addr.org,Speed"
+  - "DOMAIN-SUFFIX,null-addr.biz,Speed"
+  - "DOMAIN-SUFFIX,null-addr.info,Speed"
+  - "DOMAIN-SUFFIX,addr.tools,Speed"
+  - "DOMAIN-SUFFIX,ifconfig.me,Speed"
+  - "DOMAIN-SUFFIX,ip125.com,Speed"
+  - "DOMAIN-SUFFIX,skk.moe,Speed"
+  - "DOMAIN-SUFFIX,ip111.cn,Speed"
+  - "DOMAIN-SUFFIX,net.coffee,Speed"
+  - "DOMAIN-SUFFIX,ip.sb,Speed"
+  - "DOMAIN-SUFFIX,ipify.org,Speed"
+  - "DOMAIN-SUFFIX,whoer.com,Speed"
+  - "DOMAIN-SUFFIX,whatismyip.com.tw,Speed"
+  - "DOMAIN-SUFFIX,whatismyip.com,Speed"
+  - "DOMAIN-SUFFIX,whoisip.me,Speed"
+  - "DOMAIN-SUFFIX,ipaddress.me,Speed"
+  - "DOMAIN-SUFFIX,ip2proxy.com,Speed"
+  - "DOMAIN-SUFFIX,vpnapi.io,Speed"
+  - "DOMAIN-SUFFIX,l.google.com,Speed"
+  - "IP-CIDR,142.251.215.0/24,Speed"
+  - "IP-CIDR,74.125.250.129/24,Speed"
+  - "GEOSITE,openspeedtest,Speed"
+
+  # AI
+  - "GEOSITE,category-ai-!cn,AI"
+
+  # YouTube
+  - "GEOSITE,youtube,Youtube"
+
+  # Google
+  - "GEOSITE,google,Google"
+
+  # TikTok
+  - "GEOSITE,tiktok,TikTok"
+  - "GEOSITE,tiktok@!cn,TikTok"
+
+  # Netflix
+  - "GEOSITE,netflix,Netflix"
+  - "GEOIP,netflix,Netflix"
+
+  # GitHub
+  - "GEOSITE,github,Github"
+
+  # Microsoft
+  - "GEOSITE,microsoft,Microsoft"
+
+  # Apple
+  - "GEOSITE,apple,Apple"
+
+  # Games
+  - "GEOSITE,steam,Games"
+  - "GEOSITE,sony,Games"
+
+  # 国外
+  - "GEOSITE,gfw,国外"
+  - "GEOIP,cloudflare,国外"
+  - "GEOIP,facebook,国外"
+  - "GEOIP,cloudfront,国外"
+  - "GEOIP,fastly,国外"
+  - "GEOIP,google,国外"
+  - "GEOIP,netflix,国外"
+  - "GEOIP,telegram,国外"
+  - "GEOIP,tor,国外"
+  - "GEOIP,twitter,国外"
+
+  # 国内
+  - "GEOSITE,cn,国内"
+  - "GEOIP,cn,国内"
+  - "GEOIP,private,国内"
+
+  # Fallback
+  - "MATCH,其他"
